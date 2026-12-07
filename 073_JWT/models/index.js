@@ -14,8 +14,7 @@ let sequelize;
 if (config.use_env_variable) {
   const connectionString = process.env[config.use_env_variable];
 
-  const url = new URL (connectionUrl);
-
+  const url = new URL(connectionString);
   url.searchParams.delete('sslmode');
 
   sequelize = new Sequelize(url.toString(), {
@@ -24,7 +23,7 @@ if (config.use_env_variable) {
     dialectOptions: {
       ssl: {
         require: true,
-        rejectUnauthorized: true
+        rejectUnauthorized: false
       }
     }
   });
@@ -33,7 +32,8 @@ if (config.use_env_variable) {
     config.database, 
     config.username, 
     config.password, 
-    config);
+    config
+  );
 }
 
 fs
